@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER.FM // Official Sound Archive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        void: {
+                            950: '#07070c',
+                            900: '#0c0d16',
+                            850: '#111320',
+                            800: '#171a2b',
+                        },
+                        aether: {
+                            sky: '#38bdf8',
+                            amethyst: '#c084fc',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 10s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-14px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbars & Glassmorphism */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(7, 7, 12, 0.9);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.25);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(192, 132, 252, 0.45);
+        }
+        .glass-panel {
+            background: rgba(17, 19, 32, 0.68);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-panel-hover:hover {
+            background: rgba(23, 26, 43, 0.85);
+            border-color: rgba(56, 189, 248, 0.35);
+            box-shadow: 0 14px 36px -12px rgba(56, 189, 248, 0.16);
+        }
+        .player-dock {
+            background: rgba(7, 7, 12, 0.94);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(56, 189, 248, 0.2);
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 5px;
+            border-radius: 9999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 14px;
+            width: 14px;
+            border-radius: 50%;
+            background: #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+            margin-top: -4.5px;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]:hover::-webkit-slider-thumb {
+            transform: scale(1.25);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-void-950 text-slate-100 min-h-screen flex flex-col font-sans selection:bg-aether-sky/30 selection:text-sky-200 overflow-x-hidden">
+
+    <!-- Ambient Celestial Background Glows -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-40 -left-40 w-[30rem] h-[30rem] bg-aether-amethyst/12 rounded-full blur-[140px] animate-pulse-slow"></div>
+        <div class="absolute top-1/4 -right-40 w-[32rem] h-[32rem] bg-aether-sky/10 rounded-full blur-[150px] animate-float"></div>
+        <div class="absolute bottom-24 left-1/3 w-96 h-96 bg-indigo-600/10 rounded-full blur-[130px]"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 glass-panel border-x-0 border-t-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-5">
+            <!-- Brand Identity -->
+            <div class="flex items-center gap-3 shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-aether-sky via-indigo-500 to-aether-amethyst flex items-center justify-center shadow-lg shadow-sky-500/20">
+                    <svg class="w-5 h-5 text-void-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-extrabold text-lg sm:text-xl tracking-wider bg-gradient-to-r from-white via-sky-200 to-purple-300 bg-clip-text text-transparent">
+                            AETHER<span class="text-aether-sky">.FM</span>
+                        </h1>
+                        <span id="modeBadge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider bg-sky-500/15 text-aether-sky border border-sky-400/30">
+                            Listener
+                        </span>
+                    </div>
+                    <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400 hidden sm:block">Official Sound Archive</p>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="flex-1 max-w-md relative">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search releases, artists, or genres..." 
+                    class="w-full bg-void-900/90 border border-white/10 focus:border-aether-sky/70 rounded-full pl-10 pr-4 py-2 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition"
+                >
+            </div>
+
+            <!-- Right Header Controls -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <!-- Sync Status Indicator -->
+                <div id="syncStatusPill" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-void-900/85 border border-white/10 text-[11px] font-mono text-slate-300">
+                    <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span id="syncStatusText">Local Archive</span>
+                </div>
+
+                <!-- Listener Mode: Subtle Creator Login Button -->
+                <button 
+                    id="creatorLoginNavBtn" 
+                    class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full glass-panel hover:border-aether-amethyst/50 text-slate-300 hover:text-white text-xs sm:text-sm font-medium transition cursor-pointer"
+                    title="Creator Login"
+                >
+                    <svg class="w-4 h-4 text-aether-amethyst" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                    <span class="hidden sm:inline">Creator Login</span>
+                </button>
+
+                <!-- Creator Mode: Upload & Lock Buttons (Hidden in Public Listener Mode) -->
+                <div id="creatorNavControls" class="hidden items-center gap-2">
+                    <button 
+                        id="openStudioBtn" 
+                        class="flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-gradient-to-r from-aether-sky to-aether-amethyst hover:opacity-95 text-void-950 font-bold text-xs sm:text-sm shadow-lg shadow-purple-500/25 active:scale-95 transition cursor-pointer"
+                    >
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span>Upload Track</span>
+                    </button>
+                    <button 
+                        id="lockCreatorBtn" 
+                        title="Lock Studio & Return to Public Listener Mode"
+                        class="p-2 rounded-full glass-panel hover:border-rose-400/50 text-slate-300 hover:text-rose-300 transition cursor-pointer"
+                    >
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-40">
+        
+        <!-- Archive Hero Header -->
+        <section class="glass-panel rounded-3xl p-6 sm:p-8 mb-7 relative overflow-hidden">
+            <div class="absolute right-0 top-0 bottom-0 w-2/3 bg-gradient-to-l from-aether-amethyst/12 via-aether-sky/8 to-transparent pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-aether-sky/10 border border-aether-sky/30 text-aether-sky text-xs font-mono mb-3">
+                        <span class="w-2 h-2 rounded-full bg-aether-sky animate-ping"></span>
+                        <span id="heroBadgeText">Official Sound Archive • Listen-Only Feed</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight mb-2">
+                        Exclusive <span class="bg-gradient-to-r from-aether-sky to-aether-amethyst bg-clip-text text-transparent">Angelcore & Phonk</span> Releases.
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Original productions streamed directly from the creator's personal vault.
+                    </p>
+                </div>
+                <div id="heroActionArea" class="hidden flex-wrap items-center gap-3 shrink-0">
+                    <button id="playAllBtn" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-aether-sky to-indigo-500 hover:opacity-95 text-void-950 font-bold text-sm flex items-center gap-2.5 shadow-lg shadow-sky-500/25 active:scale-95 transition cursor-pointer">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        Play All
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Creator Studio Control Bar (Visible ONLY when unlocked in Creator Mode) -->
+        <section id="creatorStudioBanner" class="hidden glass-panel border-aether-amethyst/40 rounded-3xl p-5 sm:p-6 mb-7 bg-gradient-to-r from-purple-950/35 via-void-850/90 to-sky-950/35">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-aether-amethyst/20 border border-aether-amethyst/40 flex items-center justify-center text-aether-amethyst shrink-0">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-bold text-base sm:text-lg text-white">Creator Studio Unlocked</h3>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">ADMIN</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+                            Upload audio files, link direct MP3 URLs, reorder/remove tracks, connect Firebase live sync, or export a standalone public HTML snapshot.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button id="bannerUploadBtn" class="px-4 py-2.5 rounded-xl bg-aether-sky hover:bg-sky-300 text-void-950 text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md shadow-sky-500/20 transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                        </svg>
+                        Add Release
+                    </button>
+                    <button id="openCloudSyncBtn" class="px-4 py-2.5 rounded-xl glass-panel hover:border-aether-amethyst/60 text-purple-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+                        <svg class="w-4 h-4 text-aether-amethyst" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                        </svg>
+                        Deploy & Cloud Sync
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Genre Filter Bar & View Switcher -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div id="genreFilters" class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 no-scrollbar">
+                <button data-genre="All" class="genre-pill active px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-aether-sky text-void-950 shadow-md shadow-sky-500/25 transition cursor-pointer shrink-0">All</button>
+                <button data-genre="Angelcore" class="genre-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium glass-panel text-slate-300 hover:text-white transition cursor-pointer shrink-0">Angelcore</button>
+                <button data-genre="Drift Phonk" class="genre-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium glass-panel text-slate-300 hover:text-white transition cursor-pointer shrink-0">Drift Phonk</button>
+                <button data-genre="Angelcore Phonk" class="genre-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium glass-panel text-slate-300 hover:text-white transition cursor-pointer shrink-0">Angelcore Phonk</button>
+                <button data-genre="Atmospheric" class="genre-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium glass-panel text-slate-300 hover:text-white transition cursor-pointer shrink-0">Atmospheric</button>
+                <button data-genre="Experimental" class="genre-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium glass-panel text-slate-300 hover:text-white transition cursor-pointer shrink-0">Experimental</button>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-3">
+                <span id="trackCountBadge" class="text-xs font-mono text-slate-400">0 releases</span>
+                <div class="glass-panel rounded-xl p-1 flex items-center gap-1">
+                    <button id="gridViewBtn" title="Grid View" class="p-1.5 rounded-lg bg-aether-sky/20 text-aether-sky transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                        </svg>
+                    </button>
+                    <button id="listViewBtn" title="List View" class="p-1.5 rounded-lg text-slate-400 hover:text-white transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Track Feed Container -->
+        <div id="trackContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Dynamically Populated ONLY with User-Uploaded Releases -->
+        </div>
+
+        <!-- Empty Archive State (Shown when 0 tracks uploaded yet) -->
+        <div id="emptyArchiveState" class="hidden glass-panel rounded-3xl p-12 sm:p-16 text-center my-6">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-aether-sky/15 to-aether-amethyst/15 border border-aether-sky/30 flex items-center justify-center mx-auto mb-5 text-aether-sky shadow-lg shadow-sky-500/10">
+                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                </svg>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">No tracks released yet</h3>
+            <p class="text-sm sm:text-base text-slate-400 max-w-md mx-auto">
+                Check back soon for new drops.
+            </p>
+        </div>
+
+        <!-- Empty Filter/Search State -->
+        <div id="emptyFilterState" class="hidden glass-panel rounded-3xl p-12 text-center my-6">
+            <div class="w-14 h-14 rounded-2xl bg-aether-amethyst/15 border border-aether-amethyst/30 flex items-center justify-center mx-auto mb-4 text-aether-amethyst">
+                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">No matching releases</h3>
+            <p class="text-sm text-slate-400 mb-5">Try a different keyword or switch back to All genres.</p>
+            <button id="resetFiltersBtn" class="px-5 py-2 rounded-full bg-aether-sky text-void-950 text-xs font-bold hover:bg-sky-300 transition cursor-pointer">
+                Reset Filters
+            </button>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: CREATOR LOGIN & FIRST-TIME PASSCODE SETUP                  -->
+    <!-- ===================================================================== -->
+    <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-void-950/85 backdrop-blur-md">
+        <div class="glass-panel border-aether-amethyst/40 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative">
+            <!-- Creator Login Header -->
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-aether-amethyst/20 border border-aether-amethyst/40 flex items-center justify-center text-aether-amethyst">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 id="loginModalTitle" class="text-lg font-bold text-white">Creator Login</h3>
+                        <p id="loginModalSubtitle" class="text-xs text-slate-400">Unlock upload & archive management</p>
+                    </div>
+                </div>
+                <button id="closeLoginModalBtn" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="creatorLoginForm" class="space-y-4">
+                <!-- Returning Creator: Blank Passcode Input Only -->
+                <div id="existingPasscodeFields">
+                    <label for="passcodeInput" class="block text-xs font-medium text-slate-300 mb-1.5">Creator Passcode</label>
+                    <input 
+                        type="password" 
+                        id="passcodeInput" 
+                        autocomplete="current-password"
+                        placeholder="Enter passcode" 
+                        class="w-full bg-void-900/90 border border-white/15 focus:border-aether-amethyst rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20"
+                    >
+                </div>
+
+                <!-- First-Time Setup: Set & Confirm Private Passcode (No default value) -->
+                <div id="setupPasscodeFields" class="hidden space-y-3">
+                    <div>
+                        <label for="setupPasscodeInput" class="block text-xs font-medium text-slate-300 mb-1.5">Create Private Passcode</label>
+                        <input 
+                            type="password" 
+                            id="setupPasscodeInput" 
+                            autocomplete="new-password"
+                            placeholder="Enter new passcode" 
+                            class="w-full bg-void-900/90 border border-white/15 focus:border-aether-amethyst rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20"
+                        >
+                    </div>
+                    <div>
+                        <label for="confirmPasscodeInput" class="block text-xs font-medium text-slate-300 mb-1.5">Confirm Private Passcode</label>
+                        <input 
+                            type="password" 
+                            id="confirmPasscodeInput" 
+                            autocomplete="new-password"
+                            placeholder="Re-enter passcode" 
+                            class="w-full bg-void-900/90 border border-white/15 focus:border-aether-amethyst rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20"
+                        >
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-1">
+                    <button type="button" id="cancelLoginBtn" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" id="submitLoginBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-aether-sky to-aether-amethyst hover:opacity-95 text-void-950 font-bold text-xs sm:text-sm shadow-lg shadow-purple-500/25 transition cursor-pointer">
+                        Unlock Studio
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: CREATOR STUDIO - UPLOAD / ADD TRACK                          -->
+    <!-- ===================================================================== -->
+    <div id="studioModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-void-950/85 backdrop-blur-md">
+        <div class="glass-panel border-aether-sky/35 rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <h3 class="text-xl font-bold text-white">Upload New Release</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Add your track via local audio file or direct hosted MP3/WAV URL</p>
+                </div>
+                <button id="closeStudioModalBtn" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-300 hover:text-white transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Source Mode Tabs -->
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-void-900/90 border border-white/10 mb-5">
+                <button type="button" id="tabLocalFileBtn" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-aether-sky text-void-950 transition cursor-pointer">
+                    Local Audio File
+                </button>
+                <button type="button" id="tabDirectUrlBtn" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition cursor-pointer">
+                    Direct Audio URL
+                </button>
+            </div>
+
+            <form id="publishTrackForm" class="space-y-4">
+                <!-- Panel A: Local Audio File Upload -->
+                <div id="localFilePanel">
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">Audio File (.mp3, .wav, .ogg, .m4a) *</label>
+                    <div id="audioDropZone" class="border-2 border-dashed border-white/20 hover:border-aether-sky/70 rounded-2xl p-5 text-center bg-void-900/60 transition cursor-pointer">
+                        <input type="file" id="audioFileInput" accept="audio/*" class="hidden">
+                        <div class="w-11 h-11 rounded-xl bg-aether-sky/15 text-aether-sky flex items-center justify-center mx-auto mb-2.5">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                            </svg>
+                        </div>
+                        <p id="audioFileName" class="text-sm font-medium text-slate-200">Drag & drop audio here or <span class="text-aether-sky underline">browse</span></p>
+                        <p id="audioFileMeta" class="text-xs font-mono text-slate-400 mt-1">Persisted in IndexedDB across refreshes</p>
+                    </div>
+                </div>
+
+                <!-- Panel B: Direct Audio URL -->
+                <div id="directUrlPanel" class="hidden space-y-2">
+                    <label for="directAudioUrlInput" class="block text-xs font-medium text-slate-300">Direct MP3 / WAV / OGG URL *</label>
+                    <input 
+                        type="url" 
+                        id="directAudioUrlInput" 
+                        placeholder="https://files.catbox.moe/your-track.mp3" 
+                        class="w-full bg-void-900/90 border border-white/15 focus:border-aether-sky rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-slate-500 focus:outline-none"
+                    >
+                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                        Host your audio on Cloudflare R2, Catbox, GitHub Releases, or Firebase Storage and paste the direct link so visitors worldwide can stream it.
+                    </p>
+                </div>
+
+                <!-- Track Title & Artist -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="trackTitleInput" class="block text-xs font-medium text-slate-300 mb-1.5">Track Title *</label>
+                        <input type="text" id="trackTitleInput" required placeholder="e.g. HALO DRIFT" class="w-full bg-void-900/90 border border-white/15 focus:border-aether-sky rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="artistNameInput" class="block text-xs font-medium text-slate-300 mb-1.5">Artist / Alias *</label>
+                        <input type="text" id="artistNameInput" required placeholder="e.g. AETHER" class="w-full bg-void-900/90 border border-white/15 focus:border-aether-sky rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Genre & Optional Cover Artwork -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="genreSelect" class="block text-xs font-medium text-slate-300 mb-1.5">Genre Tag</label>
+                        <select id="genreSelect" class="w-full bg-void-900/95 border border-white/15 focus:border-aether-sky rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                            <option value="Angelcore">Angelcore</option>
+                            <option value="Drift Phonk">Drift Phonk</option>
+                            <option value="Angelcore Phonk">Angelcore Phonk</option>
+                            <option value="Atmospheric">Atmospheric</option>
+                            <option value="Experimental">Experimental</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5">Cover Artwork (Optional)</label>
+                        <label class="flex items-center justify-between w-full bg-void-900/90 border border-white/15 hover:border-aether-sky/60 rounded-xl px-3.5 py-2.5 text-sm text-slate-300 cursor-pointer transition">
+                            <span id="coverFileName" class="truncate text-xs">Auto-generate celestial cover</span>
+                            <span class="text-xs text-aether-sky font-semibold shrink-0 ml-2">Browse</span>
+                            <input type="file" id="coverFileInput" accept="image/*" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" id="cancelStudioBtn" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white transition cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" id="submitPublishBtn" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-aether-sky to-aether-amethyst hover:opacity-95 text-void-950 text-sm font-bold shadow-lg shadow-sky-500/25 transition cursor-pointer">
+                        Publish Release
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: DEPLOY PUBLIC SNAPSHOT, FIREBASE SYNC & PASSCODE SETTINGS    -->
+    <!-- ===================================================================== -->
+    <div id="cloudSyncModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-void-950/85 backdrop-blur-md">
+        <div class="glass-panel border-aether-amethyst/40 rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-xl font-bold text-white">Public Distribution & Studio Settings</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Share your uploaded tracks with visitors worldwide</p>
+                </div>
+                <button id="closeCloudSyncBtn" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-300 hover:text-white transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Option 1: Export Standalone Public HTML Snapshot -->
+            <div class="rounded-2xl bg-void-900/85 border border-aether-sky/30 p-4 sm:p-5 space-y-3">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-aether-sky/20 text-aether-sky uppercase">Option 1 • Static Hosting (GitHub Pages / Netlify / Vercel)</span>
+                    <h4 class="font-bold text-base text-white mt-2">Export Public Listener <code class="text-aether-sky">index.html</code></h4>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                        Packs all of your uploaded songs (converting local IndexedDB audio blobs into embedded audio data or preserving your external MP3 URLs) into a single <code class="text-aether-sky">index.html</code> file locked to Public Listener Mode. Upload it to any static host so visitors hear ONLY your songs.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                    <button id="exportPublicHtmlBtn" class="px-4 py-2.5 rounded-xl bg-aether-sky hover:bg-sky-300 text-void-950 text-xs font-bold flex items-center gap-2 transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        Download Public index.html
+                    </button>
+                </div>
+            </div>
+
+            <!-- Option 2: Live Firebase Firestore Sync -->
+            <div class="rounded-2xl bg-void-900/85 border border-aether-amethyst/30 p-4 sm:p-5 space-y-3">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-aether-amethyst/20 text-purple-300 uppercase">Option 2 • Live Cloud Sync (Firebase Firestore)</span>
+                    <h4 class="font-bold text-base text-white mt-2">Connect Firebase Web Config JSON</h4>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                        Paste your Firebase Web Config JSON to sync Direct Audio URL tracks live across all devices without re-exporting HTML.
+                    </p>
+                </div>
+                <textarea 
+                    id="firebaseConfigInput" 
+                    rows="4" 
+                    placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "storageBucket": "...", "messagingSenderId": "...", "appId": "..."}'
+                    class="w-full bg-void-950/90 border border-white/15 focus:border-aether-amethyst rounded-xl p-3 text-xs font-mono text-sky-200 placeholder-slate-600 focus:outline-none"
+                ></textarea>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <button id="saveFirebaseConfigBtn" class="px-4 py-2 rounded-xl bg-aether-amethyst hover:bg-purple-400 text-void-950 text-xs font-bold transition cursor-pointer">
+                        Connect & Sync Cloud
+                    </button>
+                    <button id="disconnectFirebaseBtn" class="px-3 py-2 rounded-xl text-xs text-slate-400 hover:text-rose-300 transition cursor-pointer">
+                        Disconnect Cloud
+                    </button>
+                </div>
+            </div>
+
+            <!-- Option 3: Update Creator Passcode -->
+            <div class="rounded-2xl bg-void-900/85 border border-white/10 p-4 sm:p-5 space-y-3">
+                <h4 class="font-bold text-sm text-white">Change Creator Passcode</h4>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input 
+                        type="text" 
+                        id="newPasscodeInput" 
+                        placeholder="New creator passcode (min 4 chars)" 
+                        class="flex-1 bg-void-950/90 border border-white/15 focus:border-aether-sky rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none"
+                    >
+                    <button id="updatePasscodeBtn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition cursor-pointer shrink-0">
+                        Update Passcode
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PERSISTENT BOTTOM AUDIO PLAYER + FREQUENCY SPECTRUM VISUALIZER        -->
+    <!-- ===================================================================== -->
+    <footer class="fixed bottom-0 inset-x-0 z-40 player-dock">
+        <!-- Real-Time Web Audio Frequency Spectrum Visualizer -->
+        <div class="w-full h-7 bg-void-950/95 border-b border-white/5 overflow-hidden relative">
+            <canvas id="visualizerCanvas" class="w-full h-full block"></canvas>
+        </div>
+
+        <!-- Interactive Seek Progress Bar -->
+        <div class="w-full relative">
+            <input 
+                type="range" 
+                id="seekBar" 
+                min="0" 
+                max="100" 
+                value="0" 
+                step="0.1"
+                class="w-full block h-1.5 bg-slate-800/90 accent-aether-sky"
+            >
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-22 flex items-center justify-between gap-3 sm:gap-6">
+            
+            <!-- Left: Active Release Artwork & Title -->
+            <div class="flex items-center gap-3.5 min-w-0 w-1/3 sm:w-1/4">
+                <div id="playerCover" class="w-12 h-12 rounded-xl bg-gradient-to-br from-aether-sky/30 to-aether-amethyst/30 border border-white/10 shrink-0 shadow-lg overflow-hidden relative flex items-center justify-center">
+                    <svg class="w-5 h-5 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h4 id="playerTitle" class="font-bold text-sm sm:text-base text-white truncate">No Track Selected</h4>
+                    <p id="playerArtist" class="text-xs text-slate-400 truncate">AETHER.FM Archive</p>
+                </div>
+                <button id="playerLikeBtn" title="Like Release" class="hidden md:flex p-2 rounded-full text-slate-400 hover:text-pink-400 transition cursor-pointer shrink-0">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Center: Playback Transport Controls & Timestamp -->
+            <div class="flex flex-col items-center justify-center gap-1 flex-1 max-w-md">
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <button id="shuffleBtn" title="Shuffle" class="p-1.5 text-slate-400 hover:text-aether-sky transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+                        </svg>
+                    </button>
+                    <button id="prevBtn" title="Previous" class="p-2 text-slate-200 hover:text-white active:scale-90 transition cursor-pointer">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                        </svg>
+                    </button>
+                    <button id="playPauseBtn" title="Play / Pause (Space)" class="w-11 h-11 rounded-full bg-gradient-to-tr from-aether-sky to-aether-amethyst hover:opacity-95 text-void-950 flex items-center justify-center shadow-lg shadow-sky-500/30 active:scale-95 transition cursor-pointer">
+                        <svg id="playIcon" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg id="pauseIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                    </button>
+                    <button id="nextBtn" title="Next" class="p-2 text-slate-200 hover:text-white active:scale-90 transition cursor-pointer">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                        </svg>
+                    </button>
+                    <button id="repeatBtn" title="Repeat" class="p-1.5 text-slate-400 hover:text-aether-sky transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="flex items-center gap-2 text-[11px] font-mono text-slate-400">
+                    <span id="currentTimeLabel">0:00</span>
+                    <span>/</span>
+                    <span id="durationLabel">0:00</span>
+                </div>
+            </div>
+
+            <!-- Right: Volume & Mute Controls -->
+            <div class="flex items-center justify-end gap-3 w-1/3 sm:w-1/4">
+                <button id="muteBtn" title="Mute / Unmute" class="p-1.5 text-slate-300 hover:text-aether-sky transition cursor-pointer">
+                    <svg id="volHighIcon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                    <svg id="volMuteIcon" class="w-5 h-5 hidden text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                    </svg>
+                </button>
+                <input 
+                    type="range" 
+                    id="volumeSlider" 
+                    min="0" 
+                    max="1" 
+                    step="0.01" 
+                    value="0.85" 
+                    class="hidden sm:block w-24 bg-slate-700 rounded-full"
+                >
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Stack -->
+    <div id="toastContainer" class="fixed top-22 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Native Audio Element -->
+    <audio id="htmlAudioPlayer" crossorigin="anonymous"></audio>
+
+    <!-- Baked-In Public Snapshot Seed (Populated ONLY when Creator exports Public index.html) -->
+    <script id="bakedTracksSeed" type="application/json">null</script>
+
+    <!-- Main Application Script -->
+    <script type="module">
+        /**
+         * AETHER.FM — Creator-Only Upload & Public Listener Music Archive
+         * Strict Two-Mode Architecture with ZERO pre-loaded/built-in demo tracks.
+         */
+
+        // =========================================================================
+        // 1. CONSTANTS & APPLICATION STATE
+        // =========================================================================
+        const META_STORAGE_KEY = 'aether_fm_user_tracks_v3';
+        const PASSCODE_HASH_KEY = 'aether_passcode_hash';
+        const CREATOR_SESSION_KEY = 'aether_fm_creator_unlocked_v3';
+        const FIREBASE_CFG_KEY = 'aether_fm_firebase_cfg_v3';
+        const IDB_NAME = 'AetherFM_CreatorVault';
+        const IDB_STORE = 'uploaded_audio_blobs';
+
+        const CELESTIAL_GRADIENTS = [
+            'linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%)',
+            'linear-gradient(135deg, #0284c7 0%, #4f46e5 55%, #1e1b4b 100%)',
+            'linear-gradient(135deg, #c084fc 0%, #e879f9 50%, #38bdf8 100%)',
+            'linear-gradient(135deg, #22d3ee 0%, #0ea5e9 55%, #312e81 100%)',
+            'linear-gradient(135deg, #6366f1 0%, #a855f7 60%, #07070c 100%)'
+        ];
+
+        // Strictly empty by default — only creator-uploaded songs are ever added
+        let tracks = [];
+        let isCreatorMode = false;
+        let activeGenre = 'All';
+        let searchQuery = '';
+        let viewMode = 'grid';
+        let currentTrackId = null;
+        let isPlaying = false;
+        let isShuffle = false;
+        let isRepeat = false;
+        let isMuted = false;
+        let volume = 0.85;
+        let publishTab = 'local'; // 'local' | 'url'
+
+        // Cache of Object URLs created from IndexedDB blobs during session
+        const runtimeBlobUrls = new Map();
+
+        // Optional Firebase Cloud Sync references
+        let fbApp = null;
+        let fbDb = null;
+        let fbUnsubscribe = null;
+
+        // Web Audio API Frequency Spectrum Visualizer references
+        const htmlAudio = document.getElementById('htmlAudioPlayer');
+        const visualizerCanvas = document.getElementById('visualizerCanvas');
+        const vizCtx = visualizerCanvas.getContext('2d');
+        let audioCtx = null;
+        let analyser = null;
+        let masterGain = null;
+        let mediaSourceConnected = false;
+        let freqData = null;
+
+        // =========================================================================
+        // 2. INDEXEDDB VAULT FOR PERSISTENT LOCAL CREATOR AUDIO FILES
+        // =========================================================================
+        function openAudioDB() {
+            return new Promise((resolve, reject) => {
+                if (!('indexedDB' in window)) {
+                    reject(new Error('IndexedDB is not supported in this browser.'));
+                    return;
+                }
+                const req = indexedDB.open(IDB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(IDB_STORE)) {
+                        db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+                    }
+                };
+                req.onsuccess = (e) => resolve(e.target.result);
+                req.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        async function saveAudioBlobToIDB(trackId, blob) {
+            const db = await openAudioDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(IDB_STORE, 'readwrite');
+                tx.objectStore(IDB_STORE).put({ id: trackId, blob, savedAt: Date.now() });
+                tx.oncomplete = () => resolve();
+                tx.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        async function getAudioBlobFromIDB(trackId) {
+            try {
+                const db = await openAudioDB();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(IDB_STORE, 'readonly');
+                    const req = tx.objectStore(IDB_STORE).get(trackId);
+                    req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+                    req.onerror = (e) => reject(e.target.error);
+                });
+            } catch (err) {
+                console.warn('IndexedDB read warning:', err);
+                return null;
+            }
+        }
+
+        async function deleteAudioBlobFromIDB(trackId) {
+            try {
+                const db = await openAudioDB();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(IDB_STORE, 'readwrite');
+                    tx.objectStore(IDB_STORE).delete(trackId);
+                    tx.oncomplete = () => resolve();
+                    req.onerror = (e) => reject(e.target.error);
+                });
+            } catch (err) {
+                console.warn('IndexedDB delete warning:', err);
+            }
+        }
+
+        function blobToDataURL(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(reader.error);
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        // =========================================================================
+        // 3. WEB AUDIO SPECTRUM VISUALIZER
+        // =========================================================================
+        function ensureAudioAnalyser() {
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                    analyser = audioCtx.createAnalyser();
+                    analyser.fftSize = 128;
+                    analyser.smoothingTimeConstant = 0.82;
+                    freqData = new Uint8Array(analyser.frequencyBinCount);
+
+                    masterGain = audioCtx.createGain();
+                    masterGain.gain.value = isMuted ? 0 : volume;
+                    masterGain.connect(analyser);
+                    analyser.connect(audioCtx.destination);
+                }
+                if (!mediaSourceConnected && htmlAudio) {
+                    const srcNode = audioCtx.createMediaElementSource(htmlAudio);
+                    srcNode.connect(masterGain);
+                    mediaSourceConnected = true;
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            } catch (err) {
+                console.warn('Web Audio analyser fallback active:', err);
+            }
+        }
+
+        function resizeVisualizerCanvas() {
+            const rect = visualizerCanvas.parentElement.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            visualizerCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+            visualizerCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+            vizCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        window.addEventListener('resize', resizeVisualizerCanvas);
+        resizeVisualizerCanvas();
+
+        (function renderVisualizerLoop() {
+            requestAnimationFrame(renderVisualizerLoop);
+            const width = visualizerCanvas.parentElement.clientWidth || visualizerCanvas.width;
+            const height = visualizerCanvas.parentElement.clientHeight || visualizerCanvas.height;
+            vizCtx.clearRect(0, 0, width, height);
+
+            const barCount = 56;
+            const gap = 3;
+            const barWidth = Math.max(2, (width - gap * (barCount - 1)) / barCount);
+
+            if (analyser && freqData && isPlaying) {
+                analyser.getByteFrequencyData(freqData);
+            }
+
+            const timeNow = performance.now() * 0.0022;
+            for (let i = 0; i < barCount; i++) {
+                let norm = 0.06;
+                if (analyser && freqData && isPlaying) {
+                    const binIdx = Math.min(freqData.length - 1, Math.floor((i / barCount) * freqData.length * 0.75));
+                    norm = Math.max(0.08, freqData[binIdx] / 255);
+                } else if (isPlaying) {
+                    norm = 0.22 + 0.35 * Math.abs(Math.sin(timeNow + i * 0.35));
+                }
+
+                const barH = Math.max(2, norm * (height - 4));
+                const x = i * (barWidth + gap);
+                const y = height - barH;
+
+                const grad = vizCtx.createLinearGradient(0, y, 0, height);
+                grad.addColorStop(0, '#c084fc');
+                grad.addColorStop(1, '#38bdf8');
+                vizCtx.fillStyle = grad;
+                vizCtx.beginPath();
+                vizCtx.roundRect(x, y, barWidth, barH, 2);
+                vizCtx.fill();
+            }
+        })();
+
+        // =========================================================================
+        // 4. STORAGE, SHA-256 PASSCODE HASHING, BAKED SNAPSHOT & CLOUD SYNC
+        // =========================================================================
+        async function computePasscodeHash(secret) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(secret);
+            const digestBuffer = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(digestBuffer))
+                .map(b => b.toString(16).padStart(2, '0'))
+                .join('');
+        }
+
+        function getStoredPasscodeHash() {
+            return localStorage.getItem(PASSCODE_HASH_KEY);
+        }
+
+        function configureLoginModalState() {
+            const hasHash = Boolean(getStoredPasscodeHash());
+            const titleEl = document.getElementById('loginModalTitle');
+            const subtitleEl = document.getElementById('loginModalSubtitle');
+            const existingFields = document.getElementById('existingPasscodeFields');
+            const setupFields = document.getElementById('setupPasscodeFields');
+            const submitBtn = document.getElementById('submitLoginBtn');
+            const passcodeInput = document.getElementById('passcodeInput');
+            const setupInput = document.getElementById('setupPasscodeInput');
+            const confirmInput = document.getElementById('confirmPasscodeInput');
+
+            passcodeInput.value = '';
+            setupInput.value = '';
+            confirmInput.value = '';
+
+            if (!hasHash) {
+                titleEl.textContent = 'Set Creator Passcode';
+                subtitleEl.textContent = 'Create a private passcode to protect Creator Studio';
+                existingFields.classList.add('hidden');
+                setupFields.classList.remove('hidden');
+                passcodeInput.required = false;
+                setupInput.required = true;
+                confirmInput.required = true;
+                submitBtn.textContent = 'Save & Unlock';
+            } else {
+                titleEl.textContent = 'Creator Login';
+                subtitleEl.textContent = 'Unlock upload & archive management';
+                existingFields.classList.remove('hidden');
+                setupFields.classList.add('hidden');
+                passcodeInput.required = true;
+                setupInput.required = false;
+                confirmInput.required = false;
+                submitBtn.textContent = 'Unlock Studio';
+            }
+        }
+
+        function loadUserTracks() {
+            let bakedSeed = [];
+            try {
+                const seedEl = document.getElementById('bakedTracksSeed');
+                if (seedEl && seedEl.textContent.trim() !== 'null') {
+                    const parsedSeed = JSON.parse(seedEl.textContent);
+                    if (Array.isArray(parsedSeed)) bakedSeed = parsedSeed;
+                }
+            } catch (e) {
+                bakedSeed = [];
+            }
+
+            try {
+                const saved = JSON.parse(localStorage.getItem(META_STORAGE_KEY) || 'null');
+                if (Array.isArray(saved) && saved.length > 0) {
+                    tracks = saved;
+                } else if (bakedSeed.length > 0) {
+                    tracks = bakedSeed;
+                    saveTracksMetadata();
+                } else {
+                    tracks = [];
+                }
+            } catch (err) {
+                tracks = bakedSeed.length > 0 ? bakedSeed : [];
+            }
+        }
+
+        function saveTracksMetadata() {
+            try {
+                const serializable = tracks.map(t => ({
+                    ...t,
+                    // Keep external URLs or baked data URLs; IndexedDB stores local File blobs separately
+                    audioUrl: (t.sourceType === 'url' || t.sourceType === 'embedded') ? t.audioUrl : null
+                }));
+                localStorage.setItem(META_STORAGE_KEY, JSON.stringify(serializable));
+            } catch (err) {
+                console.warn('Metadata storage warning:', err);
+            }
+        }
+
+        async function connectFirebaseCloud(configObj) {
+            try {
+                if (!configObj || !configObj.projectId || !configObj.apiKey) {
+                    throw new Error('Invalid Firebase configuration JSON.');
+                }
+                const { initializeApp, getApps } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+                const { getAuth, signInAnonymously } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+                const { getFirestore, collection, onSnapshot, doc, setDoc, deleteDoc, writeBatch } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+
+                const existing = getApps().find(a => a.name === 'aetherCloudVault');
+                fbApp = existing || initializeApp(configObj, 'aetherCloudVault');
+                const auth = getAuth(fbApp);
+                await signInAnonymously(auth);
+                fbDb = {
+                    db: getFirestore(fbApp),
+                    collection,
+                    doc,
+                    setDoc,
+                    deleteDoc,
+                    writeBatch
+                };
+
+                if (fbUnsubscribe) fbUnsubscribe();
+                const tracksCol = collection(fbDb.db, 'aether_creator_releases');
+                fbUnsubscribe = onSnapshot(tracksCol, (snapshot) => {
+                    const cloudTracks = [];
+                    snapshot.forEach(docSnap => cloudTracks.push(docSnap.data()));
+                    cloudTracks.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+
+                    const localFileTracks = tracks.filter(t => t.sourceType === 'local' && !cloudTracks.some(c => c.id === t.id));
+                    tracks = [...cloudTracks, ...localFileTracks];
+                    saveTracksMetadata();
+                    renderTrackFeed();
+                }, (err) => {
+                    console.warn('Firestore snapshot warning:', err);
+                });
+
+                updateSyncBadge(true);
+                return true;
+            } catch (err) {
+                console.error('Firebase connection error:', err);
+                updateSyncBadge(false);
+                showToast(`Cloud sync error: ${err.message}`, 'error');
+                return false;
+            }
+        }
+
+        async function syncTrackOrderAndDataToFirebase() {
+            if (!fbDb) return;
+            try {
+                const batch = fbDb.writeBatch(fbDb.db);
+                tracks.forEach((t, idx) => {
+                    t.order = idx;
+                    if (t.sourceType === 'url' && t.audioUrl) {
+                        const ref = fbDb.doc(fbDb.db, 'aether_creator_releases', t.id);
+                        batch.set(ref, t);
+                    }
+                });
+                await batch.commit();
+            } catch (err) {
+                console.warn('Firebase batch sync warning:', err);
+            }
+        }
+
+        async function removeTrackFromFirebase(trackId) {
+            if (!fbDb) return;
+            try {
+                const ref = fbDb.doc(fbDb.db, 'aether_creator_releases', trackId);
+                await fbDb.deleteDoc(ref);
+            } catch (err) {
+                console.warn('Firebase delete warning:', err);
+            }
+        }
+
+        function updateSyncBadge(isCloud) {
+            const dot = document.getElementById('syncStatusDot');
+            const text = document.getElementById('syncStatusText');
+            if (isCloud) {
+                dot.className = 'w-2 h-2 rounded-full bg-aether-sky animate-pulse';
+                text.textContent = 'Cloud Synced';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                text.textContent = 'Local Archive';
+            }
+        }
+
+        // =========================================================================
+        // 5. AUDIO PLAYBACK ENGINE
+        // =========================================================================
+        async function resolvePlayableUrl(track) {
+            if ((track.sourceType === 'url' || track.sourceType === 'embedded') && track.audioUrl) {
+                return track.audioUrl;
+            }
+            if (runtimeBlobUrls.has(track.id)) {
+                return runtimeBlobUrls.get(track.id);
+            }
+            const blob = await getAudioBlobFromIDB(track.id);
+            if (blob) {
+                const url = URL.createObjectURL(blob);
+                runtimeBlobUrls.set(track.id, url);
+                return url;
+            }
+            return null;
+        }
+
+        async function playTrackById(id) {
+            const track = tracks.find(t => t.id === id);
+            if (!track) return;
+
+            ensureAudioAnalyser();
+            htmlAudio.pause();
+
+            const isNew = currentTrackId !== id;
+            currentTrackId = id;
+
+            if (isNew) {
+                track.plays = (track.plays || 0) + 1;
+                saveTracksMetadata();
+            }
+
+            updatePlayerMetadataUI(track);
+
+            const playableUrl = await resolvePlayableUrl(track);
+            if (!playableUrl) {
+                isPlaying = false;
+                updatePlayPauseIcons();
+                showToast('Audio file missing or unreachable. Re-upload or verify the Direct Audio URL.', 'error');
+                return;
+            }
+
+            if (htmlAudio.src !== playableUrl) {
+                htmlAudio.src = playableUrl;
+            }
+            htmlAudio.volume = isMuted ? 0 : volume;
+
+            try {
+                await htmlAudio.play();
+                isPlaying = true;
+                updatePlayPauseIcons();
+                renderTrackFeed();
+            } catch (err) {
+                isPlaying = false;
+                updatePlayPauseIcons();
+                showToast('Playback blocked or audio link unavailable.', 'error');
+            }
+        }
+
+        function togglePlayPause() {
+            if (tracks.length === 0) {
+                showToast('No tracks released yet.');
+                return;
+            }
+            if (!currentTrackId) {
+                playTrackById(tracks[0].id);
+                return;
+            }
+            if (isPlaying) {
+                htmlAudio.pause();
+                isPlaying = false;
+            } else {
+                ensureAudioAnalyser();
+                htmlAudio.play().then(() => {
+                    isPlaying = true;
+                    updatePlayPauseIcons();
+                    renderTrackFeed();
+                }).catch(() => {
+                    isPlaying = false;
+                    showToast('Click a track card to start playback.', 'error');
+                });
+            }
+            updatePlayPauseIcons();
+            renderTrackFeed();
+        }
+
+        function playNextTrack() {
+            if (tracks.length === 0) return;
+            if (isShuffle && tracks.length > 1) {
+                const others = tracks.filter(t => t.id !== currentTrackId);
+                playTrackById(others[Math.floor(Math.random() * others.length)].id);
+                return;
+            }
+            const idx = tracks.findIndex(t => t.id === currentTrackId);
+            playTrackById(tracks[(idx + 1) % tracks.length].id);
+        }
+
+        function playPrevTrack() {
+            if (tracks.length === 0) return;
+            const idx = tracks.findIndex(t => t.id === currentTrackId);
+            playTrackById(tracks[(idx - 1 + tracks.length) % tracks.length].id);
+        }
+
+        htmlAudio.addEventListener('timeupdate', () => {
+            if (isPlaying) {
+                updateProgressBarUI(htmlAudio.currentTime, htmlAudio.duration);
+            }
+        });
+
+        htmlAudio.addEventListener('loadedmetadata', () => {
+            const track = tracks.find(t => t.id === currentTrackId);
+            if (track && htmlAudio.duration && isFinite(htmlAudio.duration)) {
+                track.duration = Math.round(htmlAudio.duration);
+                saveTracksMetadata();
+                renderTrackFeed();
+            }
+        });
+
+        htmlAudio.addEventListener('ended', () => {
+            if (isRepeat && currentTrackId) {
+                playTrackById(currentTrackId);
+            } else {
+                playNextTrack();
+            }
+        });
+
+        // =========================================================================
+        // 6. TWO-MODE ARCHITECTURE (PUBLIC LISTENER VS CREATOR STUDIO)
+        // =========================================================================
+        function setCreatorMode(unlocked) {
+            isCreatorMode = unlocked;
+            if (unlocked) {
+                sessionStorage.setItem(CREATOR_SESSION_KEY, '1');
+            } else {
+                sessionStorage.removeItem(CREATOR_SESSION_KEY);
+            }
+
+            const modeBadge = document.getElementById('modeBadge');
+            const loginNavBtn = document.getElementById('creatorLoginNavBtn');
+            const creatorNavControls = document.getElementById('creatorNavControls');
+            const studioBanner = document.getElementById('creatorStudioBanner');
+            const heroBadgeText = document.getElementById('heroBadgeText');
+
+            if (isCreatorMode) {
+                modeBadge.textContent = 'Creator';
+                modeBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider bg-purple-500/20 text-aether-amethyst border border-purple-400/40';
+                loginNavBtn.classList.add('hidden');
+                creatorNavControls.classList.remove('hidden');
+                creatorNavControls.classList.add('flex');
+                studioBanner.classList.remove('hidden');
+                heroBadgeText.textContent = 'Creator Studio Active • Upload & Manage Vault';
+            } else {
+                modeBadge.textContent = 'Listener';
+                modeBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider bg-sky-500/15 text-aether-sky border border-sky-400/30';
+                loginNavBtn.classList.remove('hidden');
+                creatorNavControls.classList.add('hidden');
+                creatorNavControls.classList.remove('flex');
+                studioBanner.classList.add('hidden');
+                heroBadgeText.textContent = 'Official Sound Archive • Listen-Only Feed';
+            }
+
+            renderTrackFeed();
+        }
+
+        // =========================================================================
+        // 7. UI RENDERING & HELPERS
+        // =========================================================================
+        function formatTime(sec) {
+            if (!sec || isNaN(sec) || !isFinite(sec)) return '0:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const style = type === 'error'
+                ? 'border-rose-500/50 text-rose-200'
+                : 'border-aether-sky/50 text-sky-100';
+            toast.className = `pointer-events-auto glass-panel ${style} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-x-4 opacity-0`;
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-rose-400' : 'bg-aether-sky'} shrink-0"></span>
+                <span>${escapeHTML(message)}</span>
+            `;
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-x-4', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('translate-x-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        function resetPlayerBarToIdle() {
+            document.getElementById('playerTitle').textContent = 'No Track Selected';
+            document.getElementById('playerArtist').textContent = 'AETHER.FM Archive';
+            const coverEl = document.getElementById('playerCover');
+            coverEl.style.background = '';
+            coverEl.className = 'w-12 h-12 rounded-xl bg-gradient-to-br from-aether-sky/30 to-aether-amethyst/30 border border-white/10 shrink-0 shadow-lg overflow-hidden relative flex items-center justify-center';
+            coverEl.innerHTML = `<svg class="w-5 h-5 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>`;
+            updatePlayerLikeIcon(false);
+            updateProgressBarUI(0, 0);
+            document.getElementById('seekBar').value = 0;
+        }
+
+        function updatePlayerMetadataUI(track) {
+            document.getElementById('playerTitle').textContent = track.title;
+            document.getElementById('playerArtist').textContent = `${track.artist} • ${track.genre}`;
+            const coverEl = document.getElementById('playerCover');
+            if (track.coverUrl) {
+                coverEl.style.background = `url('${track.coverUrl}') center/cover no-repeat`;
+                coverEl.innerHTML = '';
+            } else {
+                coverEl.style.background = track.gradient;
+                coverEl.innerHTML = `<svg class="w-5 h-5 text-white/90" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>`;
+            }
+            updatePlayerLikeIcon(track.liked);
+        }
+
+        function updatePlayerLikeIcon(liked) {
+            const btn = document.getElementById('playerLikeBtn');
+            btn.innerHTML = liked
+                ? `<svg class="w-5 h-5 text-pink-500 fill-pink-500" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`
+                : `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>`;
+        }
+
+        function updatePlayPauseIcons() {
+            document.getElementById('playIcon').classList.toggle('hidden', isPlaying);
+            document.getElementById('pauseIcon').classList.toggle('hidden', !isPlaying);
+        }
+
+        function updateProgressBarUI(current, total) {
+            document.getElementById('currentTimeLabel').textContent = formatTime(current);
+            document.getElementById('durationLabel').textContent = formatTime(total);
+            if (total > 0) {
+                document.getElementById('seekBar').value = (current / total) * 100;
+            }
+        }
+
+        function renderTrackFeed() {
+            const container = document.getElementById('trackContainer');
+            const emptyArchiveState = document.getElementById('emptyArchiveState');
+            const emptyFilterState = document.getElementById('emptyFilterState');
+            const badge = document.getElementById('trackCountBadge');
+            const heroActionArea = document.getElementById('heroActionArea');
+
+            // Toggle Play All button visibility depending on whether tracks exist
+            if (tracks.length > 0) {
+                heroActionArea.classList.remove('hidden');
+                heroActionArea.classList.add('flex');
+            } else {
+                heroActionArea.classList.add('hidden');
+                heroActionArea.classList.remove('flex');
+            }
+
+            // Case A: Zero tracks uploaded to archive
+            if (tracks.length === 0) {
+                container.innerHTML = '';
+                emptyFilterState.classList.add('hidden');
+                emptyArchiveState.classList.remove('hidden');
+                badge.textContent = '0 releases';
+                return;
+            }
+
+            emptyArchiveState.classList.add('hidden');
+
+            const filtered = tracks.filter(t => {
+                const genreOk = activeGenre === 'All' || t.genre === activeGenre;
+                const q = searchQuery.toLowerCase().trim();
+                const textOk = !q ||
+                    t.title.toLowerCase().includes(q) ||
+                    t.artist.toLowerCase().includes(q) ||
+                    t.genre.toLowerCase().includes(q);
+                return genreOk && textOk;
+            });
+
+            badge.textContent = `${filtered.length} ${filtered.length === 1 ? 'release' : 'releases'}`;
+
+            // Case B: Tracks exist, but current search/genre filter has 0 matches
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyFilterState.classList.remove('hidden');
+                return;
+            }
+
+            emptyFilterState.classList.add('hidden');
+
+            container.className = viewMode === 'grid'
+                ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5'
+                : 'flex flex-col gap-3';
+
+            container.innerHTML = filtered.map((track) => {
+                const fullIndex = tracks.findIndex(item => item.id === track.id);
+                const isFirst = fullIndex === 0;
+                const isLast = fullIndex === tracks.length - 1;
+                const isCurrent = track.id === currentTrackId;
+                const activePlay = isCurrent && isPlaying;
+                const coverStyle = track.coverUrl
+                    ? `background: url('${track.coverUrl}') center/cover no-repeat;`
+                    : `background: ${track.gradient};`;
+
+                // Creator-only reorder & delete controls (completely omitted in Listener Mode)
+                const creatorControlsHtml = isCreatorMode
+                    ? `<div class="flex items-center gap-0.5 ml-1 pl-1.5 border-l border-white/10">
+                           <button onclick="window.moveTrackById('${track.id}', -1)" ${isFirst ? 'disabled' : ''} title="Move Earlier" class="p-1.5 rounded-full text-slate-400 hover:text-aether-sky disabled:opacity-30 disabled:pointer-events-none hover:bg-white/10 transition cursor-pointer">
+                               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                               </svg>
+                           </button>
+                           <button onclick="window.moveTrackById('${track.id}', 1)" ${isLast ? 'disabled' : ''} title="Move Later" class="p-1.5 rounded-full text-slate-400 hover:text-aether-sky disabled:opacity-30 disabled:pointer-events-none hover:bg-white/10 transition cursor-pointer">
+                               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                               </svg>
+                           </button>
+                           <button onclick="window.deleteTrackById('${track.id}')" title="Delete Release" class="p-1.5 rounded-full text-slate-400 hover:text-rose-400 hover:bg-white/10 transition cursor-pointer">
+                               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                               </svg>
+                           </button>
+                       </div>`
+                    : '';
+
+                if (viewMode === 'list') {
+                    return `
+                        <div class="glass-panel glass-panel-hover rounded-2xl p-3.5 flex items-center justify-between gap-4 transition ${isCurrent ? 'border-aether-sky/60 bg-void-800/90' : ''}">
+                            <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                                <button onclick="window.handleCardPlayClick('${track.id}')" style="${coverStyle}" class="w-12 h-12 rounded-xl shrink-0 relative group overflow-hidden flex items-center justify-center shadow-md cursor-pointer">
+                                    <div class="absolute inset-0 bg-void-950/45 ${activePlay ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition flex items-center justify-center">
+                                        ${activePlay
+                                            ? '<svg class="w-5 h-5 text-aether-sky" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>'
+                                            : '<svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
+                                        }
+                                    </div>
+                                </button>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-2">
+                                        <h3 class="font-bold text-sm sm:text-base text-white truncate">${escapeHTML(track.title)}</h3>
+                                    </div>
+                                    <p class="text-xs text-slate-400 truncate">${escapeHTML(track.artist)} • <span class="text-aether-sky">${escapeHTML(track.genre)}</span></p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                                <span class="hidden md:inline text-xs text-slate-400 font-mono">${(track.plays || 0).toLocaleString()} plays</span>
+                                <span class="text-xs text-slate-400 font-mono">${formatTime(track.duration)}</span>
+                                <button onclick="window.toggleTrackLikeById('${track.id}')" title="Like" class="p-2 rounded-full hover:bg-white/5 transition cursor-pointer ${track.liked ? 'text-pink-500' : 'text-slate-400 hover:text-pink-400'}">
+                                    <svg class="w-4 h-4 ${track.liked ? 'fill-current' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                    </svg>
+                                </button>
+                                <button onclick="window.shareTrackById('${track.id}')" title="Copy Share Link" class="p-2 rounded-full text-slate-400 hover:text-aether-sky hover:bg-white/5 transition cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                                    </svg>
+                                </button>
+                                ${creatorControlsHtml}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <article class="glass-panel glass-panel-hover rounded-3xl p-4 flex flex-col justify-between transition group ${isCurrent ? 'border-aether-sky/60 ring-1 ring-sky-400/30' : ''}">
+                        <div>
+                            <div style="${coverStyle}" class="w-full h-44 rounded-2xl mb-4 relative overflow-hidden shadow-lg flex items-center justify-center">
+                                <div class="absolute inset-0 bg-gradient-to-t from-void-950/85 via-void-950/20 to-transparent"></div>
+                                
+                                <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-void-950/80 backdrop-blur-md text-sky-200 border border-sky-400/25">
+                                        ${escapeHTML(track.genre)}
+                                    </span>
+                                </div>
+
+                                <button onclick="window.handleCardPlayClick('${track.id}')" class="w-12 h-12 rounded-full bg-aether-sky hover:bg-sky-300 text-void-950 flex items-center justify-center shadow-xl shadow-sky-500/30 transform ${activePlay ? 'scale-100 opacity-100' : 'scale-90 opacity-90 group-hover:scale-100 group-hover:opacity-100'} transition cursor-pointer z-10">
+                                    ${activePlay
+                                        ? '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>'
+                                        : '<svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
+                                    }
+                                </button>
+
+                                <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-void-950/85 text-[11px] font-mono text-slate-200">
+                                    ${formatTime(track.duration)}
+                                </span>
+                            </div>
+
+                            <h3 class="font-bold text-base sm:text-lg text-white truncate mb-0.5" title="${escapeHTML(track.title)}">
+                                ${escapeHTML(track.title)}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-400 truncate mb-4">${escapeHTML(track.artist)}</p>
+                        </div>
+
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                            <div class="flex items-center gap-1.5 font-mono">
+                                <svg class="w-3.5 h-3.5 text-aether-sky" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                                <span>${(track.plays || 0).toLocaleString()}</span>
+                            </div>
+
+                            <div class="flex items-center gap-0.5">
+                                <button onclick="window.toggleTrackLikeById('${track.id}')" title="Like Release" class="p-2 rounded-full hover:bg-white/10 transition cursor-pointer ${track.liked ? 'text-pink-500' : 'text-slate-400 hover:text-pink-400'}">
+                                    <svg class="w-4 h-4 ${track.liked ? 'fill-current' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                    </svg>
+                                </button>
+                                <button onclick="window.shareTrackById('${track.id}')" title="Copy Share Link" class="p-2 rounded-full text-slate-400 hover:text-aether-sky hover:bg-white/10 transition cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                                    </svg>
+                                </button>
+                                ${creatorControlsHtml}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 8. GLOBAL TRACK ACTION HANDLERS
+        // =========================================================================
+        window.handleCardPlayClick = function(id) {
+            if (currentTrackId === id) {
+                togglePlayPause();
+            } else {
+                playTrackById(id);
+            }
+        };
+
+        window.toggleTrackLikeById = function(id) {
+            const track = tracks.find(t => t.id === id);
+            if (!track) return;
+            track.liked = !track.liked;
+            saveTracksMetadata();
+            if (currentTrackId === id) {
+                updatePlayerLikeIcon(track.liked);
+            }
+            renderTrackFeed();
+        };
+
+        window.shareTrackById = function(id) {
+            const track = tracks.find(t => t.id === id);
+            if (!track) return;
+            const shareUrl = `${window.location.origin}${window.location.pathname}#track=${encodeURIComponent(track.id)}`;
+            const temp = document.createElement('input');
+            temp.value = shareUrl;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Copied link for "${track.title}"`);
+            } catch (e) {
+                showToast('Share link ready');
+            }
+            document.body.removeChild(temp);
+        };
+
+        window.moveTrackById = async function(id, delta) {
+            if (!isCreatorMode) return;
+            const idx = tracks.findIndex(t => t.id === id);
+            const targetIdx = idx + delta;
+            if (idx === -1 || targetIdx < 0 || targetIdx >= tracks.length) return;
+
+            const [moved] = tracks.splice(idx, 1);
+            tracks.splice(targetIdx, 0, moved);
+            saveTracksMetadata();
+            renderTrackFeed();
+            await syncTrackOrderAndDataToFirebase();
+        };
+
+        window.deleteTrackById = async function(id) {
+            if (!isCreatorMode) return;
+            const idx = tracks.findIndex(t => t.id === id);
+            if (idx === -1) return;
+            const removed = tracks[idx];
+
+            if (currentTrackId === id) {
+                isPlaying = false;
+                htmlAudio.pause();
+                htmlAudio.removeAttribute('src');
+                currentTrackId = null;
+                updatePlayPauseIcons();
+                resetPlayerBarToIdle();
+            }
+
+            if (runtimeBlobUrls.has(id)) {
+                URL.revokeObjectURL(runtimeBlobUrls.get(id));
+                runtimeBlobUrls.delete(id);
+            }
+
+            await deleteAudioBlobFromIDB(id);
+            await removeTrackFromFirebase(id);
+
+            tracks.splice(idx, 1);
+            saveTracksMetadata();
+            renderTrackFeed();
+            showToast(`Removed "${removed.title}"`);
+        };
+
+        // =========================================================================
+        // 9. MODALS, UPLOADS, EXPORT & STUDIO CONTROLS
+        // =========================================================================
+        const loginModal = document.getElementById('loginModal');
+        const studioModal = document.getElementById('studioModal');
+        const cloudSyncModal = document.getElementById('cloudSyncModal');
+
+        function toggleModal(modalEl, show) {
+            modalEl.classList.toggle('hidden', !show);
+            modalEl.classList.toggle('flex', show);
+        }
+
+        // Creator Login Modal
+        document.getElementById('creatorLoginNavBtn').addEventListener('click', () => {
+            configureLoginModalState();
+            toggleModal(loginModal, true);
+            const hasHash = Boolean(getStoredPasscodeHash());
+            setTimeout(() => {
+                if (hasHash) {
+                    document.getElementById('passcodeInput').focus();
+                } else {
+                    document.getElementById('setupPasscodeInput').focus();
+                }
+            }, 20);
+        });
+        document.getElementById('closeLoginModalBtn').addEventListener('click', () => toggleModal(loginModal, false));
+        document.getElementById('cancelLoginBtn').addEventListener('click', () => toggleModal(loginModal, false));
+        loginModal.addEventListener('click', (e) => { if (e.target === loginModal) toggleModal(loginModal, false); });
+
+        document.getElementById('creatorLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const storedHash = getStoredPasscodeHash();
+
+            if (!storedHash) {
+                const newPass = document.getElementById('setupPasscodeInput').value;
+                const confirmPass = document.getElementById('confirmPasscodeInput').value;
+                if (!newPass || newPass.length < 4) {
+                    showToast('Passcode must be at least 4 characters.', 'error');
+                    return;
+                }
+                if (newPass !== confirmPass) {
+                    showToast('Passcodes do not match.', 'error');
+                    return;
+                }
+                const hash = await computePasscodeHash(newPass);
+                localStorage.setItem(PASSCODE_HASH_KEY, hash);
+                document.getElementById('setupPasscodeInput').value = '';
+                document.getElementById('confirmPasscodeInput').value = '';
+                toggleModal(loginModal, false);
+                setCreatorMode(true);
+                showToast('Private passcode saved. Creator Studio unlocked.');
+                return;
+            }
+
+            const entered = document.getElementById('passcodeInput').value;
+            if (!entered) {
+                showToast('Enter passcode.', 'error');
+                return;
+            }
+            const enteredHash = await computePasscodeHash(entered);
+            if (enteredHash === storedHash) {
+                document.getElementById('passcodeInput').value = '';
+                toggleModal(loginModal, false);
+                setCreatorMode(true);
+                showToast('Creator Studio unlocked.');
+            } else {
+                showToast('Invalid passcode.', 'error');
+            }
+        });
+
+        document.getElementById('lockCreatorBtn').addEventListener('click', () => {
+            setCreatorMode(false);
+            showToast('Returned to Public Listener Mode.');
+        });
+
+        // Upload Modal
+        function openStudioModal() {
+            if (!isCreatorMode) return;
+            toggleModal(studioModal, true);
+        }
+        document.getElementById('openStudioBtn').addEventListener('click', openStudioModal);
+        document.getElementById('bannerUploadBtn').addEventListener('click', openStudioModal);
+        document.getElementById('closeStudioModalBtn').addEventListener('click', () => toggleModal(studioModal, false));
+        document.getElementById('cancelStudioBtn').addEventListener('click', () => toggleModal(studioModal, false));
+        studioModal.addEventListener('click', (e) => { if (e.target === studioModal) toggleModal(studioModal, false); });
+
+        // Local File vs Direct URL Tabs
+        const tabLocalBtn = document.getElementById('tabLocalFileBtn');
+        const tabUrlBtn = document.getElementById('tabDirectUrlBtn');
+        const localPanel = document.getElementById('localFilePanel');
+        const urlPanel = document.getElementById('directUrlPanel');
+
+        tabLocalBtn.addEventListener('click', () => {
+            publishTab = 'local';
+            tabLocalBtn.className = 'py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-aether-sky text-void-950 transition cursor-pointer';
+            tabUrlBtn.className = 'py-2 px-3 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition cursor-pointer';
+            localPanel.classList.remove('hidden');
+            urlPanel.classList.add('hidden');
+        });
+
+        tabUrlBtn.addEventListener('click', () => {
+            publishTab = 'url';
+            tabUrlBtn.className = 'py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-aether-sky text-void-950 transition cursor-pointer';
+            tabLocalBtn.className = 'py-2 px-3 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition cursor-pointer';
+            urlPanel.classList.remove('hidden');
+            localPanel.classList.add('hidden');
+        });
+
+        // File Pickers
+        const audioDropZone = document.getElementById('audioDropZone');
+        const audioFileInput = document.getElementById('audioFileInput');
+        const coverFileInput = document.getElementById('coverFileInput');
+        let pickedAudioFile = null;
+        let pickedCoverDataUrl = null;
+
+        audioDropZone.addEventListener('click', () => audioFileInput.click());
+        audioDropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            audioDropZone.classList.add('border-aether-sky', 'bg-sky-500/10');
+        });
+        audioDropZone.addEventListener('dragleave', () => {
+            audioDropZone.classList.remove('border-aether-sky', 'bg-sky-500/10');
+        });
+        audioDropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            audioDropZone.classList.remove('border-aether-sky', 'bg-sky-500/10');
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                handlePickedAudio(e.dataTransfer.files[0]);
+            }
+        });
+        audioFileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                handlePickedAudio(e.target.files[0]);
+            }
+        });
+
+        function handlePickedAudio(file) {
+            if (!file.type.startsWith('audio/')) {
+                showToast('Please select a valid audio file (.mp3, .wav, .ogg, .m4a).', 'error');
+                return;
+            }
+            pickedAudioFile = file;
+            document.getElementById('audioFileName').textContent = file.name;
+            document.getElementById('audioFileMeta').textContent = `${(file.size / (1024 * 1024)).toFixed(2)} MB • Ready to publish`;
+            const titleEl = document.getElementById('trackTitleInput');
+            if (!titleEl.value.trim()) {
+                titleEl.value = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ').toUpperCase();
+            }
+        }
+
+        coverFileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            document.getElementById('coverFileName').textContent = file.name;
+            const reader = new FileReader();
+            reader.onload = () => { pickedCoverDataUrl = reader.result; };
+            reader.readAsDataURL(file);
+        });
+
+        // Submit Publish Form
+        document.getElementById('publishTrackForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isCreatorMode) {
+                showToast('Creator authentication required.', 'error');
+                return;
+            }
+
+            const title = document.getElementById('trackTitleInput').value.trim();
+            const artist = document.getElementById('artistNameInput').value.trim();
+            const genre = document.getElementById('genreSelect').value;
+
+            if (!title || !artist) {
+                showToast('Please enter both a track title and artist name.', 'error');
+                return;
+            }
+
+            const trackId = 'release-' + Date.now();
+            const gradient = CELESTIAL_GRADIENTS[Math.floor(Math.random() * CELESTIAL_GRADIENTS.length)];
+
+            const newTrack = {
+                id: trackId,
+                title,
+                artist,
+                genre,
+                duration: 0,
+                plays: 0,
+                liked: false,
+                order: 0,
+                sourceType: publishTab,
+                audioUrl: null,
+                gradient,
+                coverUrl: pickedCoverDataUrl || null,
+                createdAt: Date.now()
+            };
+
+            if (publishTab === 'local') {
+                if (!pickedAudioFile) {
+                    showToast('Please select an audio file first.', 'error');
+                    return;
+                }
+                await saveAudioBlobToIDB(trackId, pickedAudioFile);
+                const blobUrl = URL.createObjectURL(pickedAudioFile);
+                runtimeBlobUrls.set(trackId, blobUrl);
+            } else {
+                const directUrl = document.getElementById('directAudioUrlInput').value.trim();
+                if (!directUrl || !directUrl.startsWith('http')) {
+                    showToast('Please enter a valid http(s) direct audio URL.', 'error');
+                    return;
+                }
+                newTrack.audioUrl = directUrl;
+            }
+
+            tracks.unshift(newTrack);
+            saveTracksMetadata();
+            if (newTrack.sourceType === 'url') {
+                await syncTrackOrderAndDataToFirebase();
+            }
+
+            // Reset form state
+            document.getElementById('publishTrackForm').reset();
+            pickedAudioFile = null;
+            pickedCoverDataUrl = null;
+            document.getElementById('audioFileName').innerHTML = 'Drag & drop audio here or <span class="text-aether-sky underline">browse</span>';
+            document.getElementById('audioFileMeta').textContent = 'Persisted in IndexedDB across refreshes';
+            document.getElementById('coverFileName').textContent = 'Auto-generate celestial cover';
+
+            toggleModal(studioModal, false);
+            renderTrackFeed();
+            playTrackById(trackId);
+            showToast(`Published "${title}"`);
+        });
+
+        // Cloud Sync, Public Export & Passcode Settings Modal
+        document.getElementById('openCloudSyncBtn').addEventListener('click', () => {
+            const savedCfg = localStorage.getItem(FIREBASE_CFG_KEY);
+            if (savedCfg) document.getElementById('firebaseConfigInput').value = savedCfg;
+            toggleModal(cloudSyncModal, true);
+        });
+        document.getElementById('closeCloudSyncBtn').addEventListener('click', () => toggleModal(cloudSyncModal, false));
+        cloudSyncModal.addEventListener('click', (e) => { if (e.target === cloudSyncModal) toggleModal(cloudSyncModal, false); });
+
+        document.getElementById('saveFirebaseConfigBtn').addEventListener('click', async () => {
+            const raw = document.getElementById('firebaseConfigInput').value.trim();
+            try {
+                const parsed = JSON.parse(raw);
+                const ok = await connectFirebaseCloud(parsed);
+                if (ok) {
+                    localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(parsed));
+                    await syncTrackOrderAndDataToFirebase();
+                    showToast('Connected to Firebase Cloud! Direct-URL releases synced.');
+                }
+            } catch (err) {
+                showToast('Invalid JSON format. Paste your Firebase Web Config JSON.', 'error');
+            }
+        });
+
+        document.getElementById('disconnectFirebaseBtn').addEventListener('click', () => {
+            localStorage.removeItem(FIREBASE_CFG_KEY);
+            if (fbUnsubscribe) fbUnsubscribe();
+            fbDb = null;
+            updateSyncBadge(false);
+            showToast('Disconnected from Firebase Cloud.');
+        });
+        document.getElementById('updatePasscodeBtn').addEventListener('click', async () => {
+            const nextCode = document.getElementById('newPasscodeInput').value;
+            if (!nextCode || nextCode.length < 4) {
+                showToast('Passcode must be at least 4 characters.', 'error');
+                return;
+            }
+            const nextHash = await computePasscodeHash(nextCode);
+            localStorage.setItem(PASSCODE_HASH_KEY, nextHash);
+            document.getElementById('newPasscodeInput').value = '';
+            showToast('Creator passcode hash updated.');
+        });
+
+        // Export Standalone Public Listener index.html with all uploaded songs baked in
+        document.getElementById('exportPublicHtmlBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('exportPublicHtmlBtn');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.textContent = 'Packaging Releases...';
+
+            try {
+                const bakedTracks = [];
+                for (const t of tracks) {
+                    if (t.sourceType === 'local') {
+                        const blob = await getAudioBlobFromIDB(t.id);
+                        if (blob) {
+                            const dataUrl = await blobToDataURL(blob);
+                            bakedTracks.push({
+                                ...t,
+                                sourceType: 'embedded',
+                                audioUrl: dataUrl
+                            });
+                        }
+                    } else if (t.audioUrl) {
+                        bakedTracks.push({ ...t });
+                    }
+                }
+
+                const docClone = document.documentElement.cloneNode(true);
+                const seedNode = docClone.querySelector('#bakedTracksSeed');
+                if (seedNode) {
+                    seedNode.textContent = JSON.stringify(bakedTracks);
+                }
+
+                // Ensure exported snapshot resets transient UI state to Public Listener Mode
+                const modeBadgeClone = docClone.querySelector('#modeBadge');
+                if (modeBadgeClone) modeBadgeClone.textContent = 'Listener';
+
+                const htmlString = '<!DOCTYPE html>\n' + docClone.outerHTML;
+                const outBlob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(outBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast(`Exported public index.html with ${bakedTracks.length} release(s)!`);
+            } catch (err) {
+                console.error('Export error:', err);
+                showToast('Failed to package snapshot. Try using Direct Audio URLs for very large files.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        });
+
+        // =========================================================================
+        // 10. SEARCH, FILTERS, PLAYER CONTROLS & KEYBOARD SHORTCUTS
+        // =========================================================================
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderTrackFeed();
+        });
+
+        document.querySelectorAll('.genre-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.genre-pill').forEach(b => {
+                    b.classList.remove('active', 'bg-aether-sky', 'text-void-950', 'font-bold', 'shadow-md', 'shadow-sky-500/25');
+                    b.classList.add('glass-panel', 'text-slate-300', 'font-medium');
+                });
+                btn.classList.add('active', 'bg-aether-sky', 'text-void-950', 'font-bold', 'shadow-md', 'shadow-sky-500/25');
+                btn.classList.remove('glass-panel', 'text-slate-300', 'font-medium');
+                activeGenre = btn.dataset.genre;
+                renderTrackFeed();
+            });
+        });
+
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+            searchQuery = '';
+            activeGenre = 'All';
+            document.getElementById('searchInput').value = '';
+            document.querySelector('.genre-pill[data-genre="All"]').click();
+        });
+
+        document.getElementById('gridViewBtn').addEventListener('click', () => {
+            viewMode = 'grid';
+            document.getElementById('gridViewBtn').className = 'p-1.5 rounded-lg bg-aether-sky/20 text-aether-sky transition cursor-pointer';
+            document.getElementById('listViewBtn').className = 'p-1.5 rounded-lg text-slate-400 hover:text-white transition cursor-pointer';
+            renderTrackFeed();
+        });
+
+        document.getElementById('listViewBtn').addEventListener('click', () => {
+            viewMode = 'list';
+            document.getElementById('listViewBtn').className = 'p-1.5 rounded-lg bg-aether-sky/20 text-aether-sky transition cursor-pointer';
+            document.getElementById('gridViewBtn').className = 'p-1.5 rounded-lg text-slate-400 hover:text-white transition cursor-pointer';
+            renderTrackFeed();
+        });
+
+        document.getElementById('playAllBtn').addEventListener('click', () => {
+            if (tracks.length > 0) playTrackById(tracks[0].id);
+        });
+        document.getElementById('playPauseBtn').addEventListener('click', togglePlayPause);
+        document.getElementById('nextBtn').addEventListener('click', playNextTrack);
+        document.getElementById('prevBtn').addEventListener('click', playPrevTrack);
+        document.getElementById('playerLikeBtn').addEventListener('click', () => {
+            if (currentTrackId) window.toggleTrackLikeById(currentTrackId);
+        });
+
+        document.getElementById('shuffleBtn').addEventListener('click', (e) => {
+            isShuffle = !isShuffle;
+            e.currentTarget.classList.toggle('text-aether-sky', isShuffle);
+            e.currentTarget.classList.toggle('text-slate-400', !isShuffle);
+            showToast(isShuffle ? 'Shuffle enabled' : 'Shuffle disabled');
+        });
+
+        document.getElementById('repeatBtn').addEventListener('click', (e) => {
+            isRepeat = !isRepeat;
+            e.currentTarget.classList.toggle('text-aether-sky', isRepeat);
+            e.currentTarget.classList.toggle('text-slate-400', !isRepeat);
+            showToast(isRepeat ? 'Repeat enabled' : 'Repeat disabled');
+        });
+
+        document.getElementById('seekBar').addEventListener('input', (e) => {
+            if (!currentTrackId || !htmlAudio.duration) return;
+            const pct = parseFloat(e.target.value) / 100;
+            htmlAudio.currentTime = pct * htmlAudio.duration;
+        });
+
+        document.getElementById('volumeSlider').addEventListener('input', (e) => {
+            volume = parseFloat(e.target.value);
+            isMuted = volume === 0;
+            applyVolumeState();
+        });
+
+        document.getElementById('muteBtn').addEventListener('click', () => {
+            isMuted = !isMuted;
+            applyVolumeState();
+        });
+
+        function applyVolumeState() {
+            const eff = isMuted ? 0 : volume;
+            htmlAudio.volume = eff;
+            if (masterGain && audioCtx) {
+                masterGain.gain.setValueAtTime(eff, audioCtx.currentTime);
+            }
+            document.getElementById('volHighIcon').classList.toggle('hidden', isMuted);
+            document.getElementById('volMuteIcon').classList.toggle('hidden', !isMuted);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+                e.preventDefault();
+                togglePlayPause();
+            }
+        });
+
+        // =========================================================================
+        // 11. BOOTSTRAP APPLICATION
+        // =========================================================================
+        (async function bootstrap() {
+            loadUserTracks();
+
+            if (sessionStorage.getItem(CREATOR_SESSION_KEY) === '1') {
+                setCreatorMode(true);
+            } else {
+                setCreatorMode(false);
+            }
+
+            const savedFb = localStorage.getItem(FIREBASE_CFG_KEY);
+            if (savedFb) {
+                try {
+                    await connectFirebaseCloud(JSON.parse(savedFb));
+                } catch (e) {
+                    console.warn('Skipped Firebase auto-connect.');
+                }
+            }
+
+            const hash = window.location.hash;
+            if (hash === '#admin' && !isCreatorMode) {
+                configureLoginModalState();
+                toggleModal(loginModal, true);
+            } else if (hash.startsWith('#track=') && tracks.length > 0) {
+                const targetId = decodeURIComponent(hash.replace('#track=', ''));
+                const found = tracks.find(t => t.id === targetId);
+                if (found) {
+                    currentTrackId = found.id;
+                    updatePlayerMetadataUI(found);
+                    updateProgressBarUI(0, found.duration);
+                }
+            } else if (tracks.length > 0) {
+                updatePlayerMetadataUI(tracks[0]);
+                updateProgressBarUI(0, tracks[0].duration);
+            } else {
+                resetPlayerBarToIdle();
+            }
+        })();
+    </script>
+</body>
+</html>
